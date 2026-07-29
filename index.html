@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shipping Log — Samir</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #15181b;
+    --panel: #1c2023;
+    --panel-line: #2a2f33;
+    --ink: #eef1f2;
+    --ink-dim: #9aa4a9;
+    --ink-faint: #5e686d;
+    --caution: #f2c14e;
+    --wire: #5fb3ad;
+    --wire-dim: #3d6e6a;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    background-image:
+      linear-gradient(var(--panel-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--panel-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-attachment: fixed;
+    color:var(--ink);
+    font-family:'Inter', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .mono{ font-family:'JetBrains Mono', monospace; }
+
+  a{ color:inherit; }
+
+  .wrap{ max-width: 980px; margin:0 auto; padding: 0 24px; }
+
+  header.hero{
+    padding: 88px 0 56px;
+    border-bottom: 1px solid var(--panel-line);
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--caution);
+    display:flex;
+    align-items:center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width: 8px; height: 8px;
+    background: var(--caution);
+    display:inline-block;
+    box-shadow: 0 0 0 3px rgba(242,193,78,0.15);
+  }
+  h1{
+    font-family:'JetBrains Mono', monospace;
+    font-weight: 800;
+    font-size: clamp(34px, 5vw, 54px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 20px;
+  }
+  h1 span{ color: var(--wire); }
+  .lede{
+    max-width: 640px;
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--ink-dim);
+    margin: 0 0 28px;
+  }
+  .lede strong{ color: var(--ink); font-weight:600; }
+
+  .meta-strip{
+    display:flex;
+    flex-wrap:wrap;
+    gap: 28px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+  }
+  .meta-strip b{ color: var(--ink-dim); font-weight:500; }
+
+  .field-note{
+    margin-top: 28px;
+    padding: 16px 18px;
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-left: 3px solid var(--wire-dim);
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-dim);
+    max-width: 640px;
+  }
+  .field-note a{ color: var(--wire); text-decoration: underline; text-decoration-color: var(--wire-dim); text-underline-offset: 3px; }
+  .field-note a:hover{ text-decoration-color: var(--wire); }
+
+  main{ padding: 56px 0 100px; }
+
+  .log-index{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+    display:flex;
+    align-items:center;
+    gap: 12px;
+  }
+  .log-index::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: var(--panel-line);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    background: var(--panel-line);
+    border: 1px solid var(--panel-line);
+  }
+
+  .unit{
+    background: var(--panel);
+    padding: 22px 22px 20px;
+    display:flex;
+    flex-direction:column;
+    min-height: 200px;
+    position:relative;
+    transition: background 0.15s ease;
+  }
+  .unit:hover{ background: #20262a; }
+
+  .unit-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    margin-bottom: 14px;
+  }
+  .unit-id{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+  }
+  .unit-status{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--caution);
+    border: 1px solid rgba(242,193,78,0.35);
+    padding: 3px 7px;
+  }
+
+  .unit-name{
+    font-family:'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 18px;
+    margin: 0 0 8px;
+    letter-spacing: -0.01em;
+  }
+  .unit-desc{
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--ink-dim);
+    margin: 0 0 18px;
+    flex-grow: 1;
+  }
+
+  .unit-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding-top: 14px;
+    border-top: 1px solid var(--panel-line);
+  }
+  .unit-tool{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+  }
+  .unit-tool b{ color: var(--wire); font-weight: 500; }
+  .unit-link{
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--wire);
+    text-decoration: none;
+    display:flex;
+    align-items:center;
+    gap: 5px;
+  }
+  .unit-link:hover{ color: var(--ink); }
+  .unit-link svg{ width:11px; height:11px; }
+
+  footer{
+    border-top: 1px solid var(--panel-line);
+    padding: 32px 0 60px;
+    font-family:'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink-faint);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  footer a{ color: var(--ink-dim); text-decoration:underline; text-decoration-color: var(--panel-line); text-underline-offset: 3px;}
+  footer a:hover{ color: var(--wire); }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .unit{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="eyebrow">Shipping Log · Unit 001&ndash;016</div>
+    <h1>Built fast.<br>Shipped <span>anyway.</span></h1>
+    <p class="lede">
+      Fifteen-odd product ideas, taken from concept to a live, usable app in a single sitting each,
+      using Bolt, Replit, and v0 instead of a hand-rolled stack. <strong>This is a product log, not a code portfolio</strong> &mdash;
+      for that, see the repos below.
+    </p>
+    <div class="meta-strip">
+      <span><b>16</b> units shipped</span>
+      <span><b>Tools</b> Bolt · Replit · v0</span>
+      <span><b>Code repos</b> <a href="https://github.com/blackirron?tab=repositories" target="_blank" rel="noopener">github.com/blackirron</a></span>
+    </div>
+    <div class="field-note">
+      Each unit below was built with an AI app builder, not written line-by-line &mdash; no commit history, no source
+      to review. If you're looking for actual hand-written code, check the FastAPI/Docker apps and ML work
+      in the main repo list instead.
+    </div>
+  </header>
+
+  <main>
+    <div class="log-index">Units</div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 Samir &mdash; shipping log</span>
+    <span><a href="https://github.com/blackirron" target="_blank" rel="noopener">GitHub</a></span>
+  </footer>
+</div>
+
+<script>
+const units = [
+  { id: "001", name: "Ainstein", desc: "A digital QA partner &mdash; a digital Einstein for straight, well-reasoned answers to anything you ask.", tool: "Bolt", url: "https://ainstein.bolt.host" },
+  { id: "002", name: "Aristotle", desc: "A digital AI teacher &mdash; structured, step-by-step teaching on any topic, not just a summary dump.", tool: "Bolt", url: "https://aristotle.bolt.host" },
+  { id: "003", name: "Langchain in Flowcharts", desc: "Build LangChain AI agents without code &mdash; compose agent logic visually as a flowchart.", tool: "Bolt", url: "https://langchainflowcharts.bolt.host" },
+  { id: "004", name: "Officeboard", desc: "Manage a whole company from one screen, including AI \u201cemployees\u201d doing the work without a real payroll.", tool: "Bolt", url: "https://officeboard.bolt.host" },
+  { id: "005", name: "VibecoderAI", desc: "Get your prompt redefined for maximum output &mdash; paste a rough prompt, get back a sharpened one.", tool: "Bolt", url: "https://vibecoder.bolt.host" },
+  { id: "006", name: "For Your Kids", desc: "A website maker built specifically for kids &mdash; simple enough to use, safe enough to hand over.", tool: "Bolt", url: "https://kids-website-maker.bolt.host" },
+  { id: "007", name: "Podcaster", desc: "Convert any PDF into a podcast you can listen to instead of read.", tool: "Bolt", url: "https://podcasterai.bolt.host/new" },
+  { id: "008", name: "Portfolio Builder", desc: "Build a portfolio website just by uploading a CV.", tool: "Bolt", url: "https://makemywebsite.bolt.host/" },
+  { id: "009", name: "GoodAI (Lumen)", desc: "A Duolingo-style app for learning AI/ML, built for ages 10&ndash;40 with one general curriculum.", tool: "Bolt", url: "https://goodai.bolt.host/" },
+  { id: "010", name: "ProductLens", desc: "Analyse any product down to its depth &mdash; built for PMs who need more than a surface-level teardown.", tool: "Bolt", url: "https://productintel.bolt.host" },
+  { id: "011", name: "Myreader", desc: "A PDF reader built for long reading sessions, not quick previews.", tool: "v0 / Vercel", url: "https://v0-myreader.vercel.app/sign-in" },
+  { id: "012", name: "Admaker", desc: "Make stunning AI ad creative in seconds from a product description.", tool: "Bolt", url: "https://admaker.bolt.host/" },
+  { id: "013", name: "Prebuy", desc: "Pre-buy a favorite product at its lowest tracked price, then redeem it whenever you want.", tool: "Bolt", url: "https://prebuy.bolt.host/" },
+  { id: "014", name: "Yourday", desc: "A day planner built around how your day actually unfolds, not a static to-do list.", tool: "Bolt", url: "https://yourday.bolt.host" },
+  { id: "015", name: "ISM Mobile", desc: "A mobile app for IIT (ISM) Dhanbad students &mdash; campus life in your pocket.", tool: "Vercel", url: "https://dhanbad.vercel.app/" },
+  { id: "016", name: "GymPulse", desc: "A gym management website for handling members, schedules, and daily operations.", tool: "Replit", url: "https://step-by-step--oppenheimer0078.replit.app/" },
+];
+
+const grid = document.getElementById("grid");
+units.forEach(u => {
+  const el = document.createElement("a");
+  el.className = "unit";
+  el.href = u.url;
+  el.target = "_blank";
+  el.rel = "noopener";
+  el.style.textDecoration = "none";
+  el.style.color = "inherit";
+  el.innerHTML = `
+    <div class="unit-top">
+      <span class="unit-id mono">UNIT-${u.id}</span>
+      <span class="unit-status">Live</span>
+    </div>
+    <h2 class="unit-name">${u.name}</h2>
+    <p class="unit-desc">${u.desc}</p>
+    <div class="unit-bottom">
+      <span class="unit-tool">Built with <b>${u.tool}</b></span>
+      <span class="unit-link">Open
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M7 17L17 7M17 7H8M17 7V16"/>
+        </svg>
+      </span>
+    </div>
+  `;
+  grid.appendChild(el);
+});
+</script>
+
+</body>
+</html>
