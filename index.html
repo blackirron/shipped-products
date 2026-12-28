@@ -90,6 +90,8 @@ footer nav,header nav{display:flex;gap:28px}
 img.i{background:none;border-radius:23%;object-fit:cover;box-shadow:0 9px 16px -9px #0009}
 @media(max-width:760px){.hero .w,.two{grid-template-columns:1fr}header .go,.logo span{display:none}header nav{gap:14px;font-size:13px}header .w{gap:12px}.ghost{margin:10px 0}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}::view-transition-group(*){animation:none}}
+@media(min-width:1200px){header,main,footer{zoom:1.25}html{scroll-padding-top:95px}}
+@media(min-width:1600px){header,main,footer{zoom:1.5}html{scroll-padding-top:114px}}
 </style></head><body>
 <div id="bar0"></div><header><div class="w"><a class="logo" href="#"><i data-lucide="box"></i><span>Shipped Products</span></a><nav><a href="#">Home</a><a href="#products">Products</a><a href="#about">About</a></nav><button id="theme" aria-label="Toggle theme"><i data-lucide="sun-moon"></i></button><a class="go" href="#products">Explore all</a></div></header>
 <main>
@@ -162,7 +164,7 @@ spin();
 const F=$('flow'),words=[...document.querySelectorAll('.word')],rows=[...$('rows').children];
 function scroll(){const y=scrollY,vh=innerHeight;$('bar0').style.transform=`scaleX(${y/Math.max(1,document.body.scrollHeight-vh)})`;
 if(!still){S.style.translate=`0 ${Math.min(y,700)*.18}px`;const t=$('rows').getBoundingClientRect().top;rows.forEach((r,k)=>{const d=(vh-t)*.35%(r.scrollWidth/2);r.style.transform=`translateX(${k?d-r.scrollWidth/2:-d}px)`})}
-const f=still?1:Math.min(1,Math.max(0,(vh*.75-F.getBoundingClientRect().top)/F.offsetHeight));F.style.setProperty('--f',f);[...F.children].forEach((li,i)=>li.classList.toggle('on',f>i/4));
+const f=still?1:Math.min(1,Math.max(0,(vh*.75-F.getBoundingClientRect().top)/F.getBoundingClientRect().height));F.style.setProperty('--f',f);[...F.children].forEach((li,i)=>li.classList.toggle('on',f>i/4));
 const q=still?1:(vh*.9-h2s.getBoundingClientRect().top)/(vh*.45);words.forEach((w,i)=>w.classList.toggle('on',i/words.length<q))}
 addEventListener('scroll',scroll,{passive:true});addEventListener('resize',scroll);scroll();
 </script></body></html>
